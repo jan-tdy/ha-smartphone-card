@@ -62,11 +62,18 @@ export function getRowUnit(hass: HomeAssistant, row: SmartphoneCardRow): string 
   return stateObj?.attributes?.unit_of_measurement ?? "";
 }
 
+export function parseNumericState(state: string): number | undefined {
+  const trimmed = state.trim();
+  if (!trimmed) return undefined;
+  const value = Number(trimmed);
+  return Number.isFinite(value) ? value : undefined;
+}
+
 export function getRowDisplayType(hass: HomeAssistant, row: SmartphoneCardRow): "text" | "bar" | "icon" | "message" {
   if (row.type) return row.type;
   const stateObj = getRowState(hass, row);
   if (!stateObj) return "text";
-  const isNumeric = !Number.isNaN(Number(stateObj.state));
+  const isNumeric = parseNumericState(stateObj.state) !== undefined;
   const deviceClass = stateObj.attributes?.device_class;
   if (isNumeric && (deviceClass === "battery" || stateObj.attributes?.unit_of_measurement === "%")) {
     return "bar";
@@ -77,8 +84,8 @@ export function getRowDisplayType(hass: HomeAssistant, row: SmartphoneCardRow): 
 export function getRowPercent(hass: HomeAssistant, row: SmartphoneCardRow): number | undefined {
   const stateObj = getRowState(hass, row);
   if (!stateObj) return undefined;
-  const value = Number(stateObj.state);
-  if (Number.isNaN(value)) return undefined;
+  const value = parseNumericState(stateObj.state);
+  if (value === undefined) return undefined;
   const min = row.min ?? 0;
   const max = row.max ?? 100;
   if (max === min) return undefined;
@@ -101,8 +108,11 @@ export function getRowDisplayValue(hass: HomeAssistant, row: SmartphoneCardRow):
     return formatLocationState(stateObj.state);
   }
 
+  const state = stateObj.state.trim();
+  if (!state || state === "unavailable" || state === "unknown") return "—";
+
   const unit = getRowUnit(hass, row);
-  return unit ? `${stateObj.state} ${unit}` : stateObj.state;
+  return unit ? `${state} ${unit}` : state;
 }
 
 export function getBarColor(hass: HomeAssistant, row: SmartphoneCardRow): string | undefined {
@@ -140,8 +150,8 @@ function signalTier(value: number, unit: string): 1 | 2 | 3 | 4 {
 
 export function getWifiIcon(hass: HomeAssistant, entityId: string | undefined, connected: boolean): string {
   const stateObj = entityId ? hass.states[entityId] : undefined;
-  const value = stateObj ? Number(stateObj.state) : NaN;
-  if (stateObj && !Number.isNaN(value)) {
+  const value = stateObj ? parseNumericState(stateObj.state) : undefined;
+  if (stateObj && value !== undefined) {
     const unit = stateObj.attributes?.unit_of_measurement ?? "";
     return `mdi:wifi-strength-${signalTier(value, unit)}`;
   }
@@ -150,8 +160,8 @@ export function getWifiIcon(hass: HomeAssistant, entityId: string | undefined, c
 
 export function getCellularIcon(hass: HomeAssistant, entityId: string | undefined): string {
   const stateObj = entityId ? hass.states[entityId] : undefined;
-  const value = stateObj ? Number(stateObj.state) : NaN;
-  if (stateObj && !Number.isNaN(value)) {
+  const value = stateObj ? parseNumericState(stateObj.state) : undefined;
+  if (stateObj && value !== undefined) {
     const unit = stateObj.attributes?.unit_of_measurement ?? "";
     return `mdi:signal-cellular-${Math.min(3, signalTier(value, unit))}`;
   }
