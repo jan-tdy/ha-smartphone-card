@@ -414,7 +414,7 @@ function(t){return(({finisher:t,descriptor:e})=>(i,o)=>{var n;if(void 0===o){con
         class="row ${!n?"unavailable":""} ${"icon"===o?"row-icon-only":""}"
         role="button"
         tabindex="0"
-        aria-label=${"icon"===o?`${a}: ${xt(i,t)}`:p}
+        aria-label=${"icon"===o?`${a}: ${xt(i,t)}`:U}
         title=${"icon"===o?a:U}
         @click=${()=>e(t.entity)}
         @keydown=${i=>{"Enter"!==i.key&&" "!==i.key||(i.preventDefault(),e(t.entity))}}
@@ -422,7 +422,7 @@ function(t){return(({finisher:t,descriptor:e})=>(i,o)=>{var n;if(void 0===o){con
         <span class="row-icon-wrap">
           <ha-icon class="row-icon" .icon=${null!=r?r:"mdi:help-circle-outline"}></ha-icon>
         </span>
-        ${"icon"===o?p:j`<div class="row-main">
+        ${"icon"===o?U:j`<div class="row-main">
           <div class="row-name">${a}</div>
           ${"bar"===o?this._renderBar(t):j`<div class="row-value">${xt(i,t)}</div>`}
         </div>`}
