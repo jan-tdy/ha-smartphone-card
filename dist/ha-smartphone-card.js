@@ -423,9 +423,9 @@ function(t){return(({finisher:t,descriptor:e})=>(i,o)=>{var n;if(void 0===o){con
           <ha-icon class="row-icon" .icon=${null!=r?r:"mdi:help-circle-outline"}></ha-icon>
         </span>
         ${"icon"===o?U:j`<div class="row-main">
-          <div class="row-name">${a}</div>
-          ${"bar"===o?this._renderBar(t):j`<div class="row-value">${xt(i,t)}</div>`}
-        </div>`}
+              <div class="row-name">${a}</div>
+              ${"bar"===o?this._renderBar(t):j`<div class="row-value">${xt(i,t)}</div>`}
+            </div>`}
       </div>
     `}_renderMessageRow(t){var e,i;const o=null!==(e=t.name)&&void 0!==e?e:"Send message",n=null!==(i=t.icon)&&void 0!==i?i:"mdi:message-text",a=()=>this._openCompose({service:t.entity,name:t.name,icon:t.icon});return j`
       <div
