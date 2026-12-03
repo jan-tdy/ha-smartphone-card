@@ -458,9 +458,11 @@ export class HaSmartphoneCard extends LitElement implements LovelaceCard {
 
     return html`
       <div
-        class="row ${unavailable ? "unavailable" : ""}"
+        class="row ${unavailable ? "unavailable" : ""} ${type === "icon" ? "row-icon-only" : ""}"
         role="button"
         tabindex="0"
+        aria-label=${type === "icon" ? `${name}: ${getRowDisplayValue(hass, row)}` : nothing}
+        title=${type === "icon" ? name : nothing}
         @click=${() => onTap(row.entity)}
         @keydown=${(e: KeyboardEvent) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -472,12 +474,14 @@ export class HaSmartphoneCard extends LitElement implements LovelaceCard {
         <span class="row-icon-wrap">
           <ha-icon class="row-icon" .icon=${icon ?? "mdi:help-circle-outline"}></ha-icon>
         </span>
-        <div class="row-main">
-          <div class="row-name">${name}</div>
-          ${type === "bar"
-            ? this._renderBar(row)
-            : html`<div class="row-value">${getRowDisplayValue(hass, row)}</div>`}
-        </div>
+        ${type === "icon"
+          ? nothing
+          : html`<div class="row-main">
+              <div class="row-name">${name}</div>
+              ${type === "bar"
+                ? this._renderBar(row)
+                : html`<div class="row-value">${getRowDisplayValue(hass, row)}</div>`}
+            </div>`}
       </div>
     `;
   }
