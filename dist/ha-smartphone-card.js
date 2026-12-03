@@ -415,7 +415,7 @@ function(t){return(({finisher:t,descriptor:e})=>(i,o)=>{var n;if(void 0===o){con
         role="button"
         tabindex="0"
         aria-label=${"icon"===o?`${a}: ${xt(i,t)}`:p}
-        title=${"icon"===o?a:p}
+        title=${"icon"===o?a:U}
         @click=${()=>e(t.entity)}
         @keydown=${i=>{"Enter"!==i.key&&" "!==i.key||(i.preventDefault(),e(t.entity))}}
       >
