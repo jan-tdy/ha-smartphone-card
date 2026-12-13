@@ -71,7 +71,7 @@ function It(t,e,i){return(e=function(t){var e=function(t,e){if("object"!=typeof 
             .selector=${Fi}
             label="Device name"
             .value=${null!==(i=this._config.device_name)&&void 0!==i?i:""}
-            @value-changed=${t=>{t.stopPropagation(),this._updateConfig({device_name:t.detail.value})}}
+            @value-changed=${t=>{t.stopPropagation(),this._updateConfig({device_name:t.detail.value||void 0})}}
           ></ha-selector>
 
           ${"list"===d?j`<ha-selector
@@ -79,7 +79,7 @@ function It(t,e,i){return(e=function(t){var e=function(t,e){if("object"!=typeof 
                 .selector=${Fi}
                 label="Card title (optional)"
                 .value=${null!==(o=this._config.title)&&void 0!==o?o:""}
-                @value-changed=${t=>{t.stopPropagation(),this._updateConfig({title:t.detail.value})}}
+                @value-changed=${t=>{t.stopPropagation(),this._updateConfig({title:t.detail.value||void 0})}}
               ></ha-selector>`:U}
         </div>
 
@@ -169,7 +169,7 @@ function It(t,e,i){return(e=function(t){var e=function(t,e){if("object"!=typeof 
               .selector=${Fi}
               label="Name"
               .value=${null!==(n=t.name)&&void 0!==n?n:""}
-              @value-changed=${t=>{t.stopPropagation(),this._updateQuickAction(e,{name:t.detail.value})}}
+              @value-changed=${t=>{t.stopPropagation(),this._updateQuickAction(e,{name:t.detail.value||void 0})}}
             ></ha-selector>
           </div>
           <ha-selector
@@ -292,7 +292,7 @@ function It(t,e,i){return(e=function(t){var e=function(t,e){if("object"!=typeof 
               .selector=${Fi}
               label="Name (optional)"
               .value=${null!==(i=t.name)&&void 0!==i?i:""}
-              @value-changed=${t=>{t.stopPropagation(),this._updateRow(e,{name:t.detail.value})}}
+              @value-changed=${t=>{t.stopPropagation(),this._updateRow(e,{name:t.detail.value||void 0})}}
             ></ha-selector>
             <ha-selector
               .hass=${this.hass}
