@@ -197,7 +197,7 @@ function It(t,e,i){return(e=function(t){var e=function(t,e){if("object"!=typeof 
                       .selector=${Ui}
                       label="App to launch (optional – leave empty to pick the app each time you tap this action)"
                       .value=${null!==(s=t.package_name)&&void 0!==s?s:""}
-                      @value-changed=${t=>{t.stopPropagation(),this._updateQuickAction(e,{package_name:t.detail.value})}}
+                      @value-changed=${t=>{t.stopPropagation(),this._updateQuickAction(e,{package_name:t.detail.value||void 0})}}
                     ></ha-selector>
                   `:j`
                   <div class="row-editor-line">
