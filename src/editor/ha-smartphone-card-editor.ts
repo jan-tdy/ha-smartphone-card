@@ -190,7 +190,7 @@ export class HaSmartphoneCardEditor extends LitElement implements LovelaceCardEd
             .value=${this._config.device_name ?? ""}
             @value-changed=${(e: CustomEvent) => {
               e.stopPropagation();
-              this._updateConfig({ device_name: e.detail.value });
+              this._updateConfig({ device_name: e.detail.value || undefined || undefined });
             }}
           ></ha-selector>
 
@@ -202,7 +202,7 @@ export class HaSmartphoneCardEditor extends LitElement implements LovelaceCardEd
                 .value=${this._config.title ?? ""}
                 @value-changed=${(e: CustomEvent) => {
                   e.stopPropagation();
-                  this._updateConfig({ title: e.detail.value });
+                  this._updateConfig({ title: e.detail.value || undefined });
                 }}
               ></ha-selector>`
             : nothing}
@@ -323,7 +323,7 @@ export class HaSmartphoneCardEditor extends LitElement implements LovelaceCardEd
               .value=${action.name ?? ""}
               @value-changed=${(e: CustomEvent) => {
                 e.stopPropagation();
-                this._updateQuickAction(index, { name: e.detail.value });
+                this._updateQuickAction(index, { name: e.detail.value || undefined });
               }}
             ></ha-selector>
           </div>
@@ -368,7 +368,7 @@ export class HaSmartphoneCardEditor extends LitElement implements LovelaceCardEd
                       .value=${action.package_name ?? ""}
                       @value-changed=${(e: CustomEvent) => {
                         e.stopPropagation();
-                        this._updateQuickAction(index, { package_name: e.detail.value });
+                        this._updateQuickAction(index, { package_name: e.detail.value || undefined });
                       }}
                     ></ha-selector>
                   `
@@ -506,7 +506,7 @@ export class HaSmartphoneCardEditor extends LitElement implements LovelaceCardEd
               .value=${row.name ?? ""}
               @value-changed=${(e: CustomEvent) => {
                 e.stopPropagation();
-                this._updateRow(index, { name: e.detail.value });
+                this._updateRow(index, { name: e.detail.value || undefined });
               }}
             ></ha-selector>
             <ha-selector
