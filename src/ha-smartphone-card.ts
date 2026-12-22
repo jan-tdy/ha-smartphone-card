@@ -30,6 +30,7 @@ import {
   isOn,
   isToggleableDomain,
   LocationHistoryPoint,
+  parseNumericState,
   stateOf,
 } from "./helpers";
 import "./editor/ha-smartphone-card-editor";
@@ -551,8 +552,8 @@ export class HaSmartphoneCard extends LitElement implements LovelaceCard {
     const sb = this._config.status_bar ?? {};
     const deviceName = this._config.device_name ?? this._config.title ?? "Smartphone";
     const batteryState = stateOf(hass, sb.battery_entity);
-    const batteryValue = Number(batteryState);
-    const batteryLow = !Number.isNaN(batteryValue) && batteryValue <= 20;
+    const batteryValue = batteryState === undefined ? undefined : parseNumericState(batteryState);
+    const batteryLow = batteryValue !== undefined && batteryValue <= 20;
     const charging = isOn(hass, sb.charging_entity);
     const wifiConnected = isConnected(hass, sb.wifi_entity);
     const mobileDataOn = isConnected(hass, sb.mobile_data_entity);
@@ -627,7 +628,7 @@ export class HaSmartphoneCard extends LitElement implements LovelaceCard {
                           ? html`<ha-icon class="status-icon" icon="mdi:lightning-bolt"></ha-icon>`
                           : nothing}
                         <ha-icon class="status-icon" icon=${this._batteryIcon(batteryState, charging)}></ha-icon>
-                        <span>${batteryState ?? "—"}%</span>
+                        <span>${batteryValue === undefined ? "—" : `${batteryState!.trim()}%`}</span>
                       </span>`
                     : nothing}
                 </div>
@@ -996,8 +997,8 @@ export class HaSmartphoneCard extends LitElement implements LovelaceCard {
   }
 
   private _batteryIcon(level: string | undefined, charging: boolean): string {
-    const value = Number(level);
-    if (Number.isNaN(value)) return "mdi:battery-unknown";
+    const value = level === undefined ? undefined : parseNumericState(level);
+    if (value === undefined) return "mdi:battery-unknown";
     const rounded = Math.round(value / 10) * 10;
     const suffix = rounded <= 0 ? "-outline" : rounded >= 100 ? "" : `-${rounded}`;
     return charging ? `mdi:battery-charging${rounded >= 100 ? "" : suffix}` : `mdi:battery${suffix}`;
