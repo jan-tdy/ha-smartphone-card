@@ -202,7 +202,6 @@ const DISCONNECTED_STATES = new Set([
   "off",
   "unavailable",
   "unknown",
-  "not_connected",
   "not connected",
   "disconnected",
   "none",
@@ -218,7 +217,14 @@ export function isConnected(hass: HomeAssistant, entityId?: string): boolean {
   if (!entityId) return false;
   const stateObj = hass.states[entityId];
   if (!stateObj) return false;
-  return !DISCONNECTED_STATES.has(stateObj.state.toLowerCase());
+  // Android companion reports "<not connected>"; normalise brackets/underscores/case.
+  const normalised = stateObj.state
+    .trim()
+    .toLowerCase()
+    .replace(/^<+|>+$/g, "")
+    .replace(/_/g, " ")
+    .trim();
+  return !DISCONNECTED_STATES.has(normalised);
 }
 
 export function stateOf(hass: HomeAssistant, entityId?: string): string | undefined {
