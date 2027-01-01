@@ -269,7 +269,7 @@ export class HaSmartphoneCard extends LitElement implements LovelaceCard {
       // every point but the first and last, which a location trail needs on all of them.
       const result = await this.hass.callApi<
         { state: string; last_changed: string; attributes?: { latitude?: number; longitude?: number } }[][]
-      >("GET", `history/period/${start}?filter_entity_id=${entityId}`);
+      >("GET", `history/period/${start}?filter_entity_id=${entityId}&significant_changes_only=0`);
       if (this._sheetEntityId !== entityId) return;
       const points: LocationHistoryPoint[] = (result?.[0] ?? [])
         .filter((p) => typeof p.attributes?.latitude === "number" && typeof p.attributes?.longitude === "number")
